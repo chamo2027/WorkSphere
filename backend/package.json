@@ -1,0 +1,29 @@
+{
+  "name": "worksphere-backend",
+  "version": "1.0.0",
+  "description": "WorkSphere Project & Task Management System - Backend API",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "dev:memory": "node -e \"process.env.USE_MEMORY_DB='true'; process.env.AUTO_SEED_MEMORY='true'; import('./src/server.js')\"",
+    "seed": "node src/seed/runSeed.js",
+    "test": "vitest run tests/unit.test.js",
+    "test:unit": "vitest run tests/unit.test.js",
+    "test:integration": "vitest run tests/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.0.0",
+    "vitest": "^3.0.5"
+  }
+}

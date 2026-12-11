@@ -1,0 +1,12 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: worksphere-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - worksphere_mongo_data:/data/db
+
+volumes:
+  worksphere_mongo_data:
